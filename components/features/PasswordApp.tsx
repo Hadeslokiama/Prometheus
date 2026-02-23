@@ -125,7 +125,7 @@ export function PasswordApp() {
               : 'text-zinc-400 hover:text-white'
           )}
         >
-          Generate Password
+          Generator
         </button>
         <button
           onClick={() => dispatch({ type: 'SET_TAB', payload: 'check' })}
@@ -136,7 +136,7 @@ export function PasswordApp() {
               : 'text-zinc-400 hover:text-white'
           )}
         >
-          Check Password
+          Breach Checker
         </button>
       </div>
 

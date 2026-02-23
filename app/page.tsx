@@ -2,6 +2,7 @@ import { Metadata } from 'next';
 import { Flame, Shield, Lock, Eye, KeyRound } from 'lucide-react';
 import { PasswordApp } from '@/components/features/PasswordApp';
 import { FaqSection } from '@/components/features/FaqSection';
+import { MobileNav } from '@/components/features/MobileNav';
 
 export const metadata: Metadata = {
   title: 'Prometheus | Generate Secure Passwords & Check Breaches',
@@ -40,32 +41,7 @@ export default function HomePage() {
   return (
     <div className="min-h-screen bg-[#111111] text-white">
 
-      <nav className="flex items-center justify-between px-8 py-4 border-b border-zinc-800/60">
-        <div className="flex items-center gap-2">
-          <Flame className="w-6 h-6 text-red-500" />
-          <span className="font-bold text-lg tracking-tight">Prometheus</span>
-        </div>
-        <div className="flex items-center gap-8">
-          <a
-            href="#generator"
-            className="text-sm text-zinc-400 hover:text-white transition-colors"
-          >
-            Generator
-          </a>
-          <a
-            href="#security"
-            className="text-sm text-zinc-400 hover:text-white transition-colors"
-          >
-            Security
-          </a>
-          <a
-            href="#faq"
-            className="text-sm text-zinc-400 hover:text-white transition-colors"
-          >
-            FAQ
-          </a>
-        </div>
-      </nav>
+      <MobileNav />
 
       <section id="generator" className="px-6 py-24 text-center">
         <h1 className="text-5xl font-bold tracking-tight mb-4">

@@ -178,7 +178,7 @@ export function CriteriaPanel({
             </div>
             <input
               type="range"
-              min={3}
+              min={0}
               max={20}
               step={1}
               value={wordCount}
@@ -200,7 +200,7 @@ export function CriteriaPanel({
                 [&::-moz-range-thumb]:cursor-pointer"
             />
             <div className="flex justify-between text-xs text-zinc-500 mt-1.5">
-              <span>3</span>
+              <span>0</span>
               <span>20</span>
             </div>
           </div>

@@ -30,7 +30,7 @@ export default function PasswordGenerator({ password, onGenerate, onPasswordChan
           type="text"
           value={password}
           onChange={(e) => onPasswordChange(e.target.value)}
-          placeholder="Generated password will appear here"
+          placeholder="Generated Password"
           className="flex-1 font-mono text-sm text-white bg-transparent border-none outline-none placeholder:text-zinc-500 min-w-0"
           spellCheck={false}
           autoComplete="off"

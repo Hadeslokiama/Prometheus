@@ -17,9 +17,20 @@ interface BreachCheckerProps {
   initialPassword?: string;
 }
 
+// Detect if input is a passphrase (multiple words separated by spaces or common separators)
+function detectInputType(input: string): 'password' | 'passphrase' {
+  if (!input) return 'password';
+  // Check for multiple words separated by spaces, hyphens, or underscores
+  const words = input.split(/[\s\-_]+/).filter(w => w.length > 0);
+  return words.length >= 2 ? 'passphrase' : 'password';
+}
+
 export function BreachChecker({ initialPassword = '' }: BreachCheckerProps) {
   const [password, setPassword] = React.useState(initialPassword);
   const [status, setStatus] = React.useState<BreachStatus>({ type: 'idle' });
+
+  const inputType = detectInputType(password);
+  const inputTypeLabel = inputType === 'passphrase' ? 'Passphrase' : 'Password';
 
   React.useEffect(() => {
     if (initialPassword) {
@@ -98,9 +109,9 @@ export function BreachChecker({ initialPassword = '' }: BreachCheckerProps) {
           setStatus({ type: 'idle' });
         }}
         onKeyDown={(e) => e.key === 'Enter' && handleCheck()}
-        placeholder="Enter password to check"
+        placeholder="Enter Password/Passphrase"
         className="w-full bg-zinc-800 border border-zinc-700 rounded-xl px-4 py-3 text-sm text-white placeholder:text-zinc-500 outline-none focus:border-zinc-500 transition-colors"
-        aria-label="Password to check for breaches"
+        aria-label="Password or passphrase to check for breaches"
       />
 
       <Button
@@ -115,14 +126,14 @@ export function BreachChecker({ initialPassword = '' }: BreachCheckerProps) {
             Checking…
           </>
         ) : (
-          'Check Password'
+          `Check ${inputTypeLabel}`
         )}
       </Button>
 
       <div role="status" aria-live="polite" aria-atomic="true">
         {status.type === 'idle' && (
           <p className="text-sm text-zinc-500 text-center">
-            Enter a password and click {'"'}Check Password{'"'} to verify.
+            Enter a {inputType.toLowerCase()} to verify.
           </p>
         )}
 
@@ -130,11 +141,11 @@ export function BreachChecker({ initialPassword = '' }: BreachCheckerProps) {
           <div className="flex items-start gap-3 p-4 rounded-xl border bg-red-950/30 border-red-900/40">
             <AlertCircle className="h-5 w-5 text-red-500 shrink-0 mt-0.5" />
             <div className="flex-1 space-y-1">
-              <p className="text-sm font-semibold text-red-400">Password Compromised</p>
+              <p className="text-sm font-semibold text-red-400">{inputTypeLabel} Compromised</p>
               <p className="text-xs text-red-500/80">
                 Found in{' '}
                 <span className="font-medium">{status.count.toLocaleString()}</span>{' '}
-                known breach{status.count !== 1 ? 'es' : ''}. Do not use this password.
+                known breach{status.count !== 1 ? 'es' : ''}. Do not use this {inputType.toLowerCase()}.
               </p>
             </div>
             <span className="shrink-0 text-xs font-semibold bg-red-600/20 text-red-400 border border-red-600/30 px-2 py-0.5 rounded-full">

@@ -82,8 +82,12 @@ export function generatePassword(config: PasswordConfig): string {
 export function generatePassphrase(config: PassphraseConfig): string {
   const { wordCount, separator } = config;
 
-  if (wordCount < 3 || wordCount > 20) {
-    throw new Error('Word count must be between 3 and 20');
+  if (wordCount < 0 || wordCount > 20) {
+    throw new Error('Word count must be between 0 and 20');
+  }
+
+  if (wordCount === 0) {
+    return '';
   }
 
   const listLength = WORD_LIST.length;
