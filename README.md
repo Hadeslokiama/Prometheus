@@ -34,13 +34,8 @@ The password generator is designed to help users create complex passwords and ra
 ### Deployment
 ![Vercel](https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)
 
----
-
-## Why Vercel?
-
-The project is deployed on Vercel due to its seamless integration with Next.js, enabling automatic builds and deployments without manual server management. Vercel's global CDN ensures fast and reliable performance worldwide, allowing the developer to focus on feature development while the platform handles hosting and scalability.
-
-The live site can be viewed here: https://prometheus-forge.vercel.app/
+### License
+![MIT License](https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge)
 
 ---
 
